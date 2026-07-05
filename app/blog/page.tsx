@@ -60,8 +60,8 @@ export default async function BlogPage() {
 
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
-          {posts.length === 0 ? (
-            <div className="text-center py-24 text-slate-400">
+{posts?.length === 0 ? (
+              <div className="text-center py-24 text-slate-400">
               <BookOpen className="w-12 h-12 mx-auto mb-4 opacity-30" />
               <p className="font-bold text-lg">No posts published yet.</p>
               <p className="text-sm mt-2">Check back soon for stories from the field.</p>
