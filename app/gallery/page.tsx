@@ -1,237 +1,295 @@
-import type { Metadata } from "next"
-import { GalleryPageClient } from "@/components/gallery-page"
-import fs from "node:fs"
-import path from "node:path"
+"use client"
 
-type GalleryImage = {
-  src: string
-  alt: string
-  caption?: string
-  location?: string
-}
+import { useState, useEffect, useCallback } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { X, ChevronLeft, ChevronRight, Images, ZoomIn } from "lucide-react"
+import type { GalleryImage } from "@/lib/data"
 
-type GallerySection = {
-  id: string
-  title: string
-  footnote: string
-  images: GalleryImage[]
-}
-
-export const metadata: Metadata = {
-  title: "Gallery | Dream Big for Children (DBC)",
-  description:
-    "Explore photos from Dream Big for Children programs in Sierra Leone, including education, child protection, health, and community development.",
-  keywords: [
-    "DBC gallery",
-    "Dream Big for Children photos",
-    "Sierra Leone nonprofit gallery",
-    "education program photos",
-    "child protection in Sierra Leone",
-    "community development",
-  ],
-  openGraph: {
-    title: "Gallery | Dream Big for Children (DBC)",
-    description:
-      "Explore photos from Dream Big for Children programs in Sierra Leone, including education, child protection, health, and community development.",
-    url: "https://dreambigforchildren.org/gallery",
-    type: "website",
-    images: [
-      {
-        url: "/landing.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dream Big for Children gallery",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gallery | Dream Big for Children (DBC)",
-    description:
-      "Explore photos from Dream Big for Children programs in Sierra Leone, including education, child protection, health, and community development.",
-    images: ["/landing.jpg"],
-  },
-  alternates: {
-    canonical: "https://dreambigforchildren.org/gallery",
-  },
-}
+const CATEGORIES = [
+  { key: "all", label: "All Photos" },
+  { key: "community", label: "Community" },
+  { key: "education", label: "Education" },
+  { key: "children", label: "Children" },
+  { key: "health", label: "Health" },
+  { key: "field-work", label: "Field Work" },
+]
 
 export default function GalleryPage() {
-  const galleryDir = path.join(process.cwd(), "public")
-  const allowedExtensions = new Set([".jpg", ".jpeg", ".png", ".webp"])
+  const [images, setImages] = useState<GalleryImage[]>([])
+  const [activeCategory, setActiveCategory] = useState("all")
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  const sections: GallerySection[] = [
-    {
-      id: "community",
-      title: "Community Engagement",
-      footnote:
-        "Footnote: Community outreach sessions with families and local leaders in Bagbo and Tikonko chiefdoms to identify needs and coordinate support.",
-      images: [],
-    },
-    {
-      id: "education",
-      title: "Quality Education",
-      footnote:
-        "Footnote: School support through learning materials, classroom engagement, and child-focused activities that improve attendance and confidence.",
-      images: [],
-    },
-    {
-      id: "agriculture",
-      title: "Agriculture and Food Security",
-      footnote:
-        "Footnote: Seed distribution and farming guidance to improve household food production, strengthen nutrition, and increase self-reliance.",
-      images: [],
-    },
-    {
-      id: "health",
-      title: "Health and Wellbeing",
-      footnote:
-        "Footnote: Health education, hygiene awareness, and wellbeing support for children, youth, and families.",
-      images: [],
-    },
-    {
-      id: "empowerment",
-      title: "Collaboration and Child Safety Dialogues",
-      footnote:
-        "Footnote: Community meetings and partnership sessions focused on child safety, collaboration, and local development planning.",
-      images: [],
-    },
-  ]
-
-  const explicitMap: Record<string, GallerySection["id"]> = {
-    "IMG-20260202-WA0009.jpg": "education",
-    "IMG-20260202-WA0012.jpg": "education",
-    "IMG-20260202-WA0014.jpg": "community",
-    "IMG-20260202-WA0031.jpg": "agriculture",
-    "IMG-20260202-WA0048.jpg": "education",
-    "IMG-20260222-WA0012.jpg": "education",
-  }
-
-  const determineSection = (fileName: string): GallerySection["id"] => {
-    if (explicitMap[fileName]) {
-      return explicitMap[fileName]
-    }
-
-    if (fileName.startsWith("IMG-20260222-")) {
-      return "education"
-    }
-
-    const waMatch = fileName.match(/WA(\d+)/)
-    const waNumber = waMatch ? Number.parseInt(waMatch[1], 10) : NaN
-
-    if (!Number.isNaN(waNumber)) {
-      if (waNumber === 31 || waNumber === 29) {
-        return "agriculture"
-      }
-      if (waNumber >= 9 && waNumber <= 19) {
-        return "community"
-      }
-      if (waNumber >= 20 && waNumber <= 28) {
-        return "education"
-      }
-      if (waNumber >= 44 && waNumber <= 51) {
-        return "education"
-      }
-    }
-
-    return "empowerment"
-  }
-
-  const sectionById = new Map(sections.map((section) => [section.id, section]))
-
-  const folderToSectionId: Record<string, GallerySection["id"]> = {
-    Agriculture: "agriculture",
-    agriculture: "agriculture",
-    agriculture_img: "agriculture",
-    Community: "community",
-    education: "education",
-    Education: "education",
-    youth_img: "education",
-    Health: "health",
-    health: "health",
-    health_wellbeing: "health",
-    health_wellbeing_img: "health",
-    HealthAndWellbeing: "health",
-    community: "community",
-    Collaboration: "empowerment",
-    collaboration: "empowerment",
-    womanEmpowerment_img: "empowerment",
-    empowerment: "empowerment",
-  }
-
-  const subFolders = fs.existsSync(galleryDir)
-    ? fs
-        .readdirSync(galleryDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory())
-        .map((entry) => entry.name)
-    : []
-
-  const healthCaptions = [
-    "Malaria Prevention and Treatment",
-    "Bed Net Distribution",
-    "Medical Outreach – Providing healthcare services to children, young people, women, men, and the entire community in partnership with our partners.",
-  ]
-
-  let hasFolderBasedImages = false
-  let imageCounter = 0
-  subFolders.forEach((folderName) => {
-    const sectionId = folderToSectionId[folderName]
-    const section = sectionId ? sectionById.get(sectionId) : undefined
-    if (!section) {
-      return
-    }
-
-    const folderPath = path.join(galleryDir, folderName)
-    const fileNames = fs
-      .readdirSync(folderPath)
-      .filter((file) => allowedExtensions.has(path.extname(file).toLowerCase()))
-      .sort((a, b) => a.localeCompare(b))
-
-    if (fileNames.length > 0) {
-      hasFolderBasedImages = true
-    }
-
-    fileNames.forEach((fileName) => {
-      imageCounter += 1
-      const isHealth = sectionId === "health"
-      const caption = isHealth ? healthCaptions[section.images.length % healthCaptions.length] : undefined
-      section.images.push({
-        src: `/${encodeURIComponent(folderName)}/${encodeURIComponent(fileName)}`,
-        alt: `Dream Big for Children activity photo ${imageCounter}`,
-        ...(caption ? { caption } : {}),
+  useEffect(() => {
+    fetch("/api/gallery")
+      .then((r) => r.json())
+      .then((data: GalleryImage[]) => {
+        setImages(data.filter((img) => img.visible))
+        setLoading(false)
       })
-    })
-  })
+  }, [])
 
-  if (!hasFolderBasedImages) {
-    const legacyGalleryDir = path.join(process.cwd(), "public", "DBC")
-    const rootFileNames = fs.existsSync(legacyGalleryDir)
-      ? fs
-          .readdirSync(legacyGalleryDir)
-          .filter((file) => allowedExtensions.has(path.extname(file).toLowerCase()))
-          .sort((a, b) => a.localeCompare(b))
-      : []
+  const filtered = activeCategory === "all" ? images : images.filter((img) => img.category === activeCategory)
 
-    rootFileNames.forEach((fileName) => {
-      imageCounter += 1
-      const sectionId = determineSection(fileName)
-      const section = sectionById.get(sectionId)
-      if (!section) {
-        return
-      }
+  // Keyboard navigation for lightbox
+  const handleKey = useCallback(
+    (e: KeyboardEvent) => {
+      if (lightboxIndex === null) return
+      if (e.key === "ArrowRight") setLightboxIndex((i) => (i! + 1) % filtered.length)
+      if (e.key === "ArrowLeft") setLightboxIndex((i) => ((i! - 1) + filtered.length) % filtered.length)
+      if (e.key === "Escape") setLightboxIndex(null)
+    },
+    [lightboxIndex, filtered.length]
+  )
 
-      const isHealth = sectionId === "health"
-      const caption = isHealth ? healthCaptions[section.images.length % healthCaptions.length] : undefined
+  useEffect(() => {
+    window.addEventListener("keydown", handleKey)
+    return () => window.removeEventListener("keydown", handleKey)
+  }, [handleKey])
 
-      section.images.push({
-        src: `/DBC/${encodeURIComponent(fileName)}`,
-        alt: `Dream Big for Children activity photo ${imageCounter}`,
-        ...(caption ? { caption } : {}),
-      })
-    })
-  }
+  // Prevent body scroll when lightbox is open
+  useEffect(() => {
+    document.body.style.overflow = lightboxIndex !== null ? "hidden" : ""
+    return () => { document.body.style.overflow = "" }
+  }, [lightboxIndex])
 
-  const nonEmptySections = sections.filter((section) => section.images.length > 0)
+  const activeLightboxImage = lightboxIndex !== null ? filtered[lightboxIndex] : null
 
-  return <GalleryPageClient sections={nonEmptySections} />
+  return (
+    <main className="min-h-screen bg-background">
+      <Navigation />
+
+      {/* ── Hero ── */}
+      <section className="pt-40 pb-20 bg-primary relative overflow-hidden">
+        {/* Decorative background pattern */}
+        <div className="absolute inset-0 opacity-5">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full border border-white"
+              style={{
+                width: `${80 + i * 30}px`,
+                height: `${80 + i * 30}px`,
+                top: `${(i * 17) % 100}%`,
+                left: `${(i * 23) % 100}%`,
+                transform: "translate(-50%, -50%)",
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <Images className="text-secondary w-5 h-5" />
+              <span className="text-secondary text-xs font-bold uppercase tracking-[0.2em]">Our Gallery</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+              Witnessing Change<br />
+              <span className="text-secondary">in Every Frame</span>
+            </h1>
+            <p className="text-slate-300 text-lg max-w-2xl leading-relaxed">
+              Every photograph tells the story of a child supported, a family strengthened, and a community transformed.
+              Explore the real impact of Dream Big for Children across Bo District, Sierra Leone.
+            </p>
+          </motion.div>
+
+          {/* Stats strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="flex flex-wrap gap-8 mt-12 pt-10 border-t border-white/10"
+          >
+            {[
+              { value: "47+", label: "Photos" },
+              { value: "5", label: "Communities" },
+              { value: "4", label: "Programs" },
+              { value: "2022", label: "Est." },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-2xl font-extrabold text-secondary">{stat.value}</div>
+                <div className="text-xs text-slate-400 uppercase tracking-widest font-bold">{stat.label}</div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Filter Tabs ── */}
+      <section className="sticky top-20 z-30 bg-white border-b border-slate-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex gap-2 overflow-x-auto py-4 scrollbar-none">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.key}
+                onClick={() => setActiveCategory(cat.key)}
+                className={`flex-shrink-0 px-5 py-2 rounded-full text-sm font-bold transition-all duration-200 ${
+                  activeCategory === cat.key
+                    ? "bg-primary text-white shadow-md"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                {cat.label}
+                {activeCategory === cat.key && (
+                  <span className="ml-2 text-xs text-secondary font-bold">{filtered.length}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Masonry Grid ── */}
+      <section className="py-16 bg-background">
+        <div className="max-w-7xl mx-auto px-6">
+          {loading ? (
+            <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="break-inside-avoid mb-4 rounded-3xl bg-slate-200 animate-pulse"
+                  style={{ height: `${200 + (i % 3) * 80}px` }}
+                />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="text-center py-24 text-slate-400">
+              <Images className="w-12 h-12 mx-auto mb-4 opacity-30" />
+              <p className="font-bold">No images in this category yet.</p>
+            </div>
+          ) : (
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+              className="columns-2 md:columns-3 lg:columns-4 gap-4"
+            >
+              {filtered.map((image, index) => (
+                <motion.div
+                  key={image.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: Math.min(index * 0.04, 0.6) }}
+                  className="break-inside-avoid mb-4 group relative overflow-hidden rounded-2xl md:rounded-3xl cursor-pointer shadow-md hover:shadow-xl transition-shadow duration-300"
+                  onClick={() => setLightboxIndex(index)}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-white font-bold text-sm leading-tight">{image.caption}</p>
+                        {image.subcaption && (
+                          <p className="text-white/70 text-xs mt-1">{image.subcaption}</p>
+                        )}
+                      </div>
+                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-1.5 flex-shrink-0">
+                        <ZoomIn className="w-4 h-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="mt-2">
+                      <span className="inline-block bg-secondary/80 text-primary text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full">
+                        {image.category.replace("-", " ")}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Lightbox ── */}
+      <AnimatePresence>
+        {lightboxIndex !== null && activeLightboxImage && (
+          <motion.div
+            key="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center"
+            onClick={() => setLightboxIndex(null)}
+          >
+            {/* Close button */}
+            <button
+              onClick={() => setLightboxIndex(null)}
+              className="absolute top-6 right-6 z-10 bg-white/10 hover:bg-white/20 text-white rounded-full p-3 transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            {/* Counter */}
+            <div className="absolute top-6 left-6 text-white/60 text-sm font-bold">
+              {lightboxIndex + 1} / {filtered.length}
+            </div>
+
+            {/* Prev button */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightboxIndex((i) => ((i! - 1) + filtered.length) % filtered.length)
+              }}
+              className="absolute left-4 md:left-8 z-10 bg-white/10 hover:bg-white/20 text-white rounded-full p-3 transition-colors"
+            >
+              <ChevronLeft className="w-7 h-7" />
+            </button>
+
+            {/* Image */}
+            <motion.div
+              key={lightboxIndex}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.3 }}
+              className="max-w-5xl max-h-[85vh] mx-16 flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={activeLightboxImage.src}
+                alt={activeLightboxImage.alt}
+                className="max-h-[70vh] max-w-full object-contain rounded-2xl shadow-2xl"
+              />
+              <div className="mt-4 text-center">
+                <p className="text-white font-bold text-lg">{activeLightboxImage.caption}</p>
+                {activeLightboxImage.subcaption && (
+                  <p className="text-white/60 text-sm mt-1">{activeLightboxImage.subcaption}</p>
+                )}
+                <span className="inline-block mt-2 bg-secondary/30 text-secondary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                  {activeLightboxImage.category.replace("-", " ")}
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Next button */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                setLightboxIndex((i) => (i! + 1) % filtered.length)
+              }}
+              className="absolute right-4 md:right-8 z-10 bg-white/10 hover:bg-white/20 text-white rounded-full p-3 transition-colors"
+            >
+              <ChevronRight className="w-7 h-7" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <Footer />
+    </main>
+  )
 }
