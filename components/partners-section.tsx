@@ -30,14 +30,20 @@ export function PartnersSection() {
 
   const partners = [
     {
-      name: "SOS Children's Villages Sierra Leone - Bo",
-      description: "Partnering to support child welfare and community services in Bo.",
-      image: "/SOS/team.jpg",
+            name: "New harvest development office (NEHADO)",
+      description: "Collaborating on local development and community outreach initiatives.",
+      image: "/Partner_logos/logo1.jpg",
     },
     {
-      name: "New harvest development office (NEHADO)",
+      name: "Morning Star Clinic",
       description: "Collaborating on local development and community outreach initiatives.",
-      image: "/placeholder.jpg",
+      image: "/Partner_logos/logo2.jpg",
+    },
+    {
+            name: "SOS Children's Villages Sierra Leone - Bo",
+      description: "Partnering to support child welfare and community services in Bo.",
+
+      image: "/Partner_logos/logo3.jpg",
     },
   ]
 
@@ -62,7 +68,7 @@ export function PartnersSection() {
           </motion.p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid md:grid-cols-3 gap-10">
           {partners.map((partner, index) => (
             <motion.div
               key={partner.name}
@@ -70,13 +76,14 @@ export function PartnersSection() {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
               transition={{ delay: index * 0.1 }}
-              className="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100"
+              // className="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100"
+              className="rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow border border-slate-100"
             >
-              <div className="flex items-start gap-6">
+              <div className="flex flex-col items-start gap-6">
                 <img
                   src={partner.image}
                   alt={partner.name}
-                  className="w-24 h-24 object-cover rounded-xl flex-shrink-0"
+                  className="w-fit h-30 object-cover rounded-xl flex-shrink-0"
                 />
                 <div className="flex-1">
                   <h3 className="text-xl font-bold text-primary mb-2">{partner.name}</h3>

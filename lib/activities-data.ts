@@ -30,25 +30,31 @@ export const activities: Activity[] = [
     media: [
       {
         type: "image",
-        src: "/Maleria/placeholder-1.jpg",
+        src: "/Activities/Maleria/image44.jpg",
         caption: "Healthcare workers providing malaria screening",
         partner: "Dream Big for Children",
       },
       {
         type: "image",
-        src: "/Maleria/placeholder-2.jpg",
+        src: "/Activities/Maleria/image3.jpg",
         caption: "Community members learning about malaria prevention",
         partner: "SOS Children's Villages Sierra Leone",
       },
       {
-        type: "video",
-        src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        caption: "Community outreach highlights",
-        partner: "NEHADO",
+        type: "image",
+        src: "/Activities/Maleria/image30.jpg",
+        caption: "Community members learning about malaria prevention",
+        partner: "SOS Children's Villages Sierra Leone",
       },
+    //   {
+    //     type: "video",
+    //     src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    //     caption: "Community outreach highlights",
+    //     partner: "NEHADO",
+    //   },
       {
         type: "image",
-        src: "/Maleria/placeholder-3.jpg",
+        src: "/Activities/Maleria/image45.jpg",
         caption: "Bed net distribution to families",
         partner: "Dream Big for Children",
       },
@@ -86,6 +92,47 @@ export const activities: Activity[] = [
     ],
     published: true,
   },
+    {
+    id: "5",
+    slug: "majama-community-faith-unity-development",
+    title: "Faith, Unity, and Community Development – Majama Community",
+    date: "2026-03-15",
+    category: "Empowerment",
+    excerpt: "A remarkable story of interfaith cooperation and community-led development in Majama, where Christian and Muslim community members worked together to establish a faith-based community center.",
+    description: `In 2026, Dream Big for Children Organization (DBC) invited New Harvest Global Ministries Support Department to visit Majama Community to discuss how the community could collaborate in establishing a church and supporting faith-based community development initiatives.
+
+During the visit, meetings were held with community leaders, elders, youth representatives, and other stakeholders to explore opportunities for church planting and spiritual growth within the community. The ministry encouraged interested residents to begin regular worship gatherings and Bible study sessions as a foundation for developing a local Christian fellowship.
+
+What made this experience particularly meaningful was the positive response from the community. Although many of the community stakeholders were Muslims, they warmly welcomed the visitors and viewed the initiative as an opportunity to learn more about Christian beliefs, traditions, and practices. Community members participated respectfully in discussions and expressed their support for religious coexistence and mutual understanding.
+
+The spirit of unity demonstrated by the people of Majama reflects Sierra Leone's long-standing tradition of religious tolerance and peaceful coexistence. As relationships grew stronger, Muslim community members offered practical support to their Christian neighbors by helping identify and prepare a location where Christians could gather for worship and fellowship.
+
+This remarkable act of cooperation highlighted the strong bonds that exist between people of different faiths in Sierra Leone. It demonstrated that communities can work together in peace and respect while supporting one another's spiritual and social development.
+
+Dream Big for Children Organization remains committed to promoting community development, religious harmony, and opportunities for all people to grow in faith, understanding, and mutual respect.`,
+    media: [
+      {
+        type: "image",
+        src: "/Activities/faith/image1.png",
+        caption: "Community gathering in Majama",
+        partner: "Dream Big for Children",
+      },
+      {
+        type: "image",
+        src: "/Activities/faith/image2.png",
+        caption: "Ministry leaders discussing with community stakeholders",
+        partner: "New Harvest Global Ministries",
+      },
+      {
+        type: "image",
+        src: "/Activities/faith/image3.png",
+        caption: "Christian and Muslim community members in dialogue",
+        partner: "Dream Big for Children & New Harvest Global Ministries",
+      },
+    ],
+    published: true,
+  },
+
   {
     id: "3",
     slug: "education-support-program-june-2026",
@@ -150,76 +197,6 @@ export const activities: Activity[] = [
         src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
         caption: "Medical outreach program in action",
         partner: "Partner Organization",
-      },
-    ],
-    published: true,
-  },
-  {
-    id: "5",
-    slug: "majama-community-faith-unity-development",
-    title: "Faith, Unity, and Community Development – Majama Community",
-    date: "2026-03-15",
-    category: "Empowerment",
-    excerpt: "A remarkable story of interfaith cooperation and community-led development in Majama, where Christian and Muslim community members worked together to establish a faith-based community center.",
-    description: `In 2026, Dream Big for Children Organization (DBC) invited New Harvest Global Ministries Support Department to visit Majama Community to discuss how the community could collaborate in establishing a church and supporting faith-based community development initiatives.
-
-During the visit, meetings were held with community leaders, elders, youth representatives, and other stakeholders to explore opportunities for church planting and spiritual growth within the community. The ministry encouraged interested residents to begin regular worship gatherings and Bible study sessions as a foundation for developing a local Christian fellowship.
-
-What made this experience particularly meaningful was the positive response from the community. Although many of the community stakeholders were Muslims, they warmly welcomed the visitors and viewed the initiative as an opportunity to learn more about Christian beliefs, traditions, and practices. Community members participated respectfully in discussions and expressed their support for religious coexistence and mutual understanding.
-
-The spirit of unity demonstrated by the people of Majama reflects Sierra Leone's long-standing tradition of religious tolerance and peaceful coexistence. As relationships grew stronger, Muslim community members offered practical support to their Christian neighbors by helping identify and prepare a location where Christians could gather for worship and fellowship.
-
-This remarkable act of cooperation highlighted the strong bonds that exist between people of different faiths in Sierra Leone. It demonstrated that communities can work together in peace and respect while supporting one another's spiritual and social development.
-
-Dream Big for Children Organization remains committed to promoting community development, religious harmony, and opportunities for all people to grow in faith, understanding, and mutual respect.`,
-    media: [
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0009.jpg",
-        caption: "Community gathering in Majama",
-        partner: "Dream Big for Children",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0010.jpg",
-        caption: "Ministry leaders discussing with community stakeholders",
-        partner: "New Harvest Global Ministries",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0011.jpg",
-        caption: "Christian and Muslim community members in dialogue",
-        partner: "Dream Big for Children & New Harvest Global Ministries",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0013.jpg",
-        caption: "Community members preparing the worship location",
-        partner: "Majama Community",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0015.jpg",
-        caption: "Youth participation in community development",
-        partner: "Dream Big for Children",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0025.jpg",
-        caption: "Interfaith cooperation and community unity",
-        partner: "New Harvest Global Ministries",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0026.jpg",
-        caption: "Community leaders and stakeholders",
-        partner: "Dream Big for Children",
-      },
-      {
-        type: "image",
-        src: "/Community/IMG-20260202-WA0045.jpg",
-        caption: "Faith-based development initiative launch",
-        partner: "Dream Big for Children & New Harvest Global Ministries",
       },
     ],
     published: true,

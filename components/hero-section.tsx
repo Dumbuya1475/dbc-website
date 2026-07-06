@@ -1,31 +1,35 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   const heroImages = [
     "/communityhappyhandsup.jpg",
     "/img1.jpg",
+    "/Activities/Maleria/image60.jpg",
     "/img3.jpg",
     "/community-discussion3.jpg",
     "/kidswithballon.jpg",
+    "/Activities/Maleria/image30.jpg",
     "/community.jpg",
     "/schooldevotion.jpg",
-    "/outdoor-community-engagement.jpg"
-  ]
+    "/Activities/Maleria/image51.jpg",
+    "/outdoor-community-engagement.jpg",
+    "/Activities/Maleria/image88.jpg",
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length)
-    }, 5000) // Change image every 5 seconds
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000); // Change image every 5 seconds
 
-    return () => clearInterval(interval)
-  }, [heroImages.length])
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
 
   return (
     <header className="relative h-screen flex items-center pt-24 overflow-hidden bg-primary">
@@ -36,8 +40,7 @@ export function HeroSection() {
             key={currentImageIndex}
             src={heroImages[currentImageIndex]}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5
-             }}
+            animate={{ opacity: 0.5 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1 }}
             className="w-full h-full object-cover object-center opacity-60 md:opacity-80 absolute inset-0"
@@ -59,7 +62,9 @@ export function HeroSection() {
             className="flex items-center gap-3 mb-1"
           >
             <span className="h-px w-8 bg-secondary" />
-            <span className="text-secondary text-xs font-bold uppercase tracking-widest">Empowering Young Lives</span>
+            <span className="text-secondary text-xs font-bold uppercase tracking-widest">
+              Empowering Young Lives
+            </span>
           </motion.div>
 
           <motion.h1
@@ -79,8 +84,9 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-xl text-slate-300 mb-10 leading-relaxed max-w-xl"
           >
-            We work with vulnerable children, families, women, and youth to improve child well-being and strengthen
-            families through education, child protection, and sustainable community development.
+            We work with vulnerable children, families, women, and youth to
+            improve child well-being and strengthen families through education,
+            child protection, and sustainable community development.
           </motion.p>
 
           <motion.div
@@ -94,7 +100,10 @@ export function HeroSection() {
               size="lg"
               className="bg-secondary text-primary hover:bg-secondary/90 px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base font-bold rounded-2xl shadow-xl flex-1 sm:flex-none"
             >
-              <a href="#about" className="flex items-center justify-center gap-2">
+              <a
+                href="#about"
+                className="flex items-center justify-center gap-2"
+              >
                 <span className="hidden sm:inline">Read Our Mission</span>
                 <span className="sm:hidden">Our Mission</span>
                 <ArrowRight className="w-4 h-4" />
@@ -106,11 +115,13 @@ export function HeroSection() {
               variant="outline"
               className="bg-white/10 text-white border-white/20 backdrop-blur-sm px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base font-bold rounded-2xl hover:bg-white/20 flex-1 sm:flex-none"
             >
-              <a href="#donate" className="flex items-center justify-center">Support a Child</a>
+              <a href="#donate" className="flex items-center justify-center">
+                Support a Child
+              </a>
             </Button>
           </motion.div>
         </div>
       </div>
     </header>
-  )
+  );
 }

@@ -16,10 +16,10 @@ export function Navigation() {
     { href: isHomePage ? "#about" : "/#about", label: "Who We Are", isAnchor: true },
     { href: isHomePage ? "#mission-vision" : "/#mission-vision", label: "Mission & Vision", isAnchor: true },
     { href: isHomePage ? "#focus" : "/#focus", label: "Focus Areas", isAnchor: true },
-    { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners", isAnchor: true },
-    { href: "/gallery", label: "Gallery", isAnchor: false },
     { href: "/activities", label: "Activities", isAnchor: false },
-    { href: "/founder", label: "Our Founder", isAnchor: false },
+    { href: "/gallery", label: "Gallery", isAnchor: false },
+    { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners", isAnchor: true },
+    // { href: "/founder", label: "Our Founder", isAnchor: false },
     { href: isHomePage ? "#contact" : "/#contact", label: "Contact", isAnchor: true },
   ]
 
@@ -33,7 +33,7 @@ export function Navigation() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100"
+      className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100"
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
         {/* Logo */}
@@ -103,8 +103,12 @@ export function Navigation() {
         </div>
 
         {/* Mobile Menu Button */}
-        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden text-primary text-2xl">
-          {mobileMenuOpen ? <X /> : <Menu />}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-sm transition-colors hover:bg-slate-50"
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
@@ -118,38 +122,40 @@ export function Navigation() {
             transition={{ duration: 0.3 }}
             className="md:hidden bg-white border-b shadow-xl overflow-hidden"
           >
-            <div className="p-6 flex flex-col gap-1 font-bold">
+            <div className="p-4 sm:p-6 flex flex-col gap-1.5 font-bold">
               {navLinks.map((link) =>
                 link.isAnchor ? (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={() => setTimeout(() => setMobileMenuOpen(false), 100)}
-                    className="hover:text-primary transition-colors text-slate-600 py-2.5 px-3 rounded-xl hover:bg-slate-50"
+                    className="flex items-center justify-between rounded-xl px-3 py-3 text-slate-600 transition-colors hover:bg-slate-50 hover:text-primary"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-slate-400">Go</span>
                   </a>
                 ) : (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-2.5 px-3 rounded-xl transition-colors ${
+                    className={`flex items-center justify-between rounded-xl px-3 py-3 transition-colors ${
                       isActive(link.href)
-                        ? "text-primary bg-secondary/10"
-                        : "text-slate-600 hover:text-primary hover:bg-slate-50"
+                        ? "bg-secondary/10 text-primary"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-primary"
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-slate-400">Open</span>
                   </Link>
                 )
               )}
               <a
                 href={isHomePage ? "#donate" : "/#donate"}
                 onClick={() => setTimeout(() => setMobileMenuOpen(false), 100)}
-                className="bg-secondary text-primary text-center py-3 rounded-xl hover:bg-secondary/90 transition-colors mt-2"
+                className="mt-2 rounded-xl bg-secondary px-3 py-3 text-center font-semibold text-primary transition-colors hover:bg-secondary/90"
               >
-                Donate
+                Donate Now
               </a>
             </div>
           </motion.div>
