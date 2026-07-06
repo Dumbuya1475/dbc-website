@@ -14,7 +14,9 @@ export function Navigation() {
 
   const navLinks = [
     { href: isHomePage ? "#about" : "/#about", label: "Who We Are" },
+    { href: isHomePage ? "#mission-vision" : "/#mission-vision", label: "Mission & Vision" },
     { href: isHomePage ? "#focus" : "/#focus", label: "Focus Areas" },
+    { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners" },
     { href: isHomePage ? "#gallery" : "/#gallery", label: "Our Work" },
     { href: "/gallery", label: "Gallery" },
     { href: isHomePage ? "#contact" : "/#contact", label: "Contact" },
