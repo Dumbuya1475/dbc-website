@@ -1,21 +1,16 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { supabaseAdmin } from "@/lib/supabase"
 import { Calendar, User, Tag, ArrowLeft, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { format } from "date-fns"
 import { notFound } from "next/navigation"
+import { placeholderBlogPosts } from "@/lib/blog-placeholder-data"
 
 export const dynamic = "force-dynamic"
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const { data: post } = await supabaseAdmin
-    .from("blog_posts")
-    .select("title, excerpt, featured_image")
-    .eq("slug", slug)
-    .eq("published", true)
-    .single()
+  const post = placeholderBlogPosts.find((item) => item.slug === slug && item.published)
 
   if (!post) return {}
   return {
@@ -28,25 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
-  const { data: post } = await supabaseAdmin
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .eq("published", true)
-    .single()
+  const post = placeholderBlogPosts.find((item) => item.slug === slug && item.published)
 
   if (!post) notFound()
 
-  // Fetch adjacent posts for navigation
-  const { data: allPosts = [] } = await supabaseAdmin
-    .from("blog_posts")
-    .select("id, slug, title")
-    .eq("published", true)
-    .order("published_at", { ascending: false })
-
-  const currentIdx = (allPosts ?? []).findIndex((p) => p.slug === slug)
-  const prevPost = currentIdx < (allPosts ?? []).length - 1 ? (allPosts ?? [])[currentIdx + 1] : null
-  const nextPost = currentIdx > 0 ? (allPosts ?? [])[currentIdx - 1] : null
+  const allPosts = placeholderBlogPosts.filter((item) => item.published)
+  const currentIdx = allPosts.findIndex((p) => p.slug === slug)
+  const prevPost = currentIdx < allPosts.length - 1 ? allPosts[currentIdx + 1] : null
+  const nextPost = currentIdx > 0 ? allPosts[currentIdx - 1] : null
 
   return (
     <main className="min-h-screen bg-background">

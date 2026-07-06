@@ -1,9 +1,9 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { supabaseAdmin } from "@/lib/supabase"
 import { BookOpen, Calendar, User, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { format } from "date-fns"
+import { placeholderBlogPosts } from "@/lib/blog-placeholder-data"
 
 export const dynamic = "force-dynamic"
 
@@ -13,13 +13,8 @@ export const metadata = {
 }
 
 export default async function BlogPage() {
-  const { data: posts = [] } = await supabaseAdmin
-    .from("blog_posts")
-    .select("*")
-    .eq("published", true)
-    .order("published_at", { ascending: false })
-
-  const [featured, ...rest] = posts ?? []
+  const posts = placeholderBlogPosts.filter((post) => post.published)
+  const [featured, ...rest] = posts
 
   return (
     <main className="min-h-screen bg-background">

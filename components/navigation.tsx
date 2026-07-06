@@ -14,9 +14,11 @@ export function Navigation() {
 
   const navLinks = [
     { href: isHomePage ? "#about" : "/#about", label: "Who We Are", isAnchor: true },
+    { href: isHomePage ? "#mission-vision" : "/#mission-vision", label: "Mission & Vision", isAnchor: true },
     { href: isHomePage ? "#focus" : "/#focus", label: "Focus Areas", isAnchor: true },
+    { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners", isAnchor: true },
     { href: "/gallery", label: "Gallery", isAnchor: false },
-    { href: "/blog", label: "Blog", isAnchor: false },
+    { href: "/activities", label: "Activities", isAnchor: false },
     { href: "/founder", label: "Our Founder", isAnchor: false },
     { href: isHomePage ? "#contact" : "/#contact", label: "Contact", isAnchor: true },
   ]
