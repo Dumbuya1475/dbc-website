@@ -126,6 +126,11 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
                           onLoad={() => setLoadedImages((prev) => ({ ...prev, [imageKey]: true }))}
                           onError={() => setLoadedImages((prev) => ({ ...prev, [imageKey]: true }))}
                         />
+                        {image.caption && (
+                          <div className="absolute left-0 right-0 bottom-0 bg-black/60 text-white text-xs p-2 text-center">
+                            {image.caption}
+                          </div>
+                        )}
                       </button>
                     )
                   })}
@@ -240,6 +245,9 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
               className="max-h-[70vh] max-w-full rounded-3xl object-contain shadow-2xl sm:max-h-[85vh]"
               style={{ margin: 'auto', display: 'block' }}
             />
+            {activeImage.caption && (
+              <div className="mt-4 text-white/90 text-sm text-center">{activeImage.caption}</div>
+            )}
           </div>
         </div>
       )}

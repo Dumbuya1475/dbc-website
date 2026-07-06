@@ -166,6 +166,12 @@ export default function GalleryPage() {
         .map((entry) => entry.name)
     : []
 
+  const healthCaptions = [
+    "Malaria Prevention and Treatment",
+    "Bed Net Distribution",
+    "Medical Outreach – Providing healthcare services to children, young people, women, men, and the entire community in partnership with our partners.",
+  ]
+
   let hasFolderBasedImages = false
   let imageCounter = 0
   subFolders.forEach((folderName) => {
@@ -187,9 +193,12 @@ export default function GalleryPage() {
 
     fileNames.forEach((fileName) => {
       imageCounter += 1
+      const isHealth = sectionId === "health"
+      const caption = isHealth ? healthCaptions[section.images.length % healthCaptions.length] : undefined
       section.images.push({
         src: `/${encodeURIComponent(folderName)}/${encodeURIComponent(fileName)}`,
         alt: `Dream Big for Children activity photo ${imageCounter}`,
+        ...(caption ? { caption } : {}),
       })
     })
   })
@@ -211,9 +220,13 @@ export default function GalleryPage() {
         return
       }
 
+      const isHealth = sectionId === "health"
+      const caption = isHealth ? healthCaptions[section.images.length % healthCaptions.length] : undefined
+
       section.images.push({
         src: `/DBC/${encodeURIComponent(fileName)}`,
         alt: `Dream Big for Children activity photo ${imageCounter}`,
+        ...(caption ? { caption } : {}),
       })
     })
   }

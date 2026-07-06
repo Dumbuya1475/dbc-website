@@ -121,6 +121,34 @@ export default function HealthPage() {
         </div>
       </section>
 
+      {/* Partners Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold text-primary mb-4">Our Partners</h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">We collaborate with local and international partners to deliver health services and community support.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            <div className="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4">
+              <img src="/SOS/team.jpg" alt="SOS Children's Villages Sierra Leone - Bo" className="w-20 h-20 object-cover rounded-lg" />
+              <div>
+                <h3 className="text-lg font-bold">SOS Children's Villages Sierra Leone - Bo</h3>
+                <p className="text-slate-600 text-sm">Partnering to support child welfare and community services in Bo.</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl p-6 shadow-md flex items-center gap-4">
+              <img src="/placeholder.jpg" alt="New harvest development office (NEHADO)" className="w-20 h-20 object-cover rounded-lg" />
+              <div>
+                <h3 className="text-lg font-bold">New harvest development office (NEHADO)</h3>
+                <p className="text-slate-600 text-sm">Collaborating on local development and community outreach initiatives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Impact Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
