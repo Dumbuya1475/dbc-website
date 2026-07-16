@@ -3,7 +3,7 @@ import os
 # Path to your folder
 # folder_path = r"C:\Users\YourName\Pictures\MyImages"
 # folder_path = r"C:\Users\dumbu\Desktop\devProjects\dbc-website\public\Maleria"
-folder_path = r"C:\Users\dumbu\Desktop\devProjects\dbc-website\public\Activities\faith"
+folder_path = r"C:\Users\dumbu\Desktop\devProjects\dbc-website\public\Activities\nutrition"
 
 # Image extensions to rename
 image_extensions = (".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp")

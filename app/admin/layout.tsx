@@ -36,7 +36,7 @@ function AdminSidebar({ onClose }: { onClose?: () => void }) {
       {/* Logo */}
       <div className="p-6 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center shrink-0">
             <img src="/logoIcon.jpg" alt="DBC" className="w-8 h-8 object-contain rounded-lg" />
           </div>
           <div>
@@ -120,18 +120,24 @@ function AdminSidebar({ onClose }: { onClose?: () => void }) {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const pathname = usePathname()
+  const isAuthPage = pathname === "/admin/login"
+
+  if (isAuthPage) {
+    return <div className="min-h-screen bg-slate-50">{children}</div>
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-slate-50 flex items-start">
       {/* Desktop sidebar */}
-      <div className="hidden lg:flex lg:w-64 lg:flex-shrink-0 lg:flex-col border-r border-white/5">
+      <div className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto border-r border-white/5">
         <AdminSidebar />
       </div>
 
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div className="w-64 flex-shrink-0">
+          <div className="w-64 shrink-0">
             <AdminSidebar onClose={() => setSidebarOpen(false)} />
           </div>
           <div className="flex-1 bg-black/50" onClick={() => setSidebarOpen(false)} />
@@ -139,7 +145,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       )}
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top bar (mobile) */}
         <div className="lg:hidden bg-primary text-white px-4 py-3 flex items-center gap-3 border-b border-white/10">
           <button onClick={() => setSidebarOpen(true)} className="text-white">
@@ -148,7 +154,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span className="font-extrabold text-sm">DBC Admin</span>
         </div>
 
-        <div className="flex-1 overflow-auto">
+        <div className="flex-1 min-w-0">
           {children}
         </div>
       </div>

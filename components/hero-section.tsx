@@ -101,7 +101,7 @@ export function HeroSection() {
               className="bg-secondary text-primary hover:bg-secondary/90 px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base font-bold rounded-2xl shadow-xl flex-1 sm:flex-none"
             >
               <a
-                href="#about"
+                href="#mission-vision"
                 className="flex items-center justify-center gap-2"
               >
                 <span className="hidden sm:inline">Read Our Mission</span>

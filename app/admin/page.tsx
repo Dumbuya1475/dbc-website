@@ -1,58 +1,48 @@
-import { supabaseAdmin } from "@/lib/supabase"
-import { Images, BookOpen, Eye, EyeOff, BarChart3, ArrowRight } from "lucide-react"
+import { activities } from "@/lib/activities-data"
+import { Calendar, Images, BookOpen, Eye, EyeOff, BarChart3, ArrowRight, Sparkles } from "lucide-react"
 import Link from "next/link"
 
 export const dynamic = "force-dynamic"
 
 export default async function AdminDashboard() {
-  const [{ data: images }, { data: posts }] = await Promise.all([
-    supabaseAdmin.from("gallery_images").select("id, visible"),
-    supabaseAdmin
-      .from("blog_posts")
-      .select("id, title, category, author, published, created_at")
-      .order("created_at", { ascending: false }),
-  ])
-
-  const imageList = images ?? []
-  const postList = posts ?? []
-
-  const visibleImages = imageList.filter((i) => i.visible).length
-  const hiddenImages = imageList.length - visibleImages
-  const publishedPosts = postList.filter((p) => p.published).length
-  const draftPosts = postList.length - publishedPosts
+  const publishedActivities = activities.filter((activity) => activity.published)
+  const visibleActivities = publishedActivities.length
+  const hiddenActivities = activities.length - visibleActivities
+  const latestActivities = [...publishedActivities].sort((a, b) => +new Date(b.date) - +new Date(a.date)).slice(0, 4)
+  const categoryCount = new Set(activities.map((activity) => activity.category)).size
 
   const stats = [
     {
-      label: "Total Images",
-      value: imageList.length,
-      sub: `${visibleImages} visible · ${hiddenImages} hidden`,
+      label: "Total Activities",
+      value: activities.length,
+      sub: `${visibleActivities} published · ${hiddenActivities} hidden`,
       icon: Images,
       color: "text-secondary",
       bg: "bg-secondary/10",
-      href: "/admin/gallery",
+      href: "/admin/blog",
     },
     {
-      label: "Blog Posts",
-      value: postList.length,
-      sub: `${publishedPosts} published · ${draftPosts} drafts`,
+      label: "Activity Categories",
+      value: categoryCount,
+      sub: "Health, Education, Protection, and Empowerment",
       icon: BookOpen,
       color: "text-coral",
       bg: "bg-accent/10",
       href: "/admin/blog",
     },
     {
-      label: "Visible Gallery",
-      value: visibleImages,
-      sub: "Images shown to visitors",
+      label: "Featured on Site",
+      value: visibleActivities,
+      sub: "Activities currently live",
       icon: Eye,
       color: "text-primary",
       bg: "bg-primary/10",
-      href: "/admin/gallery",
+      href: "/activities",
     },
     {
-      label: "Published Posts",
-      value: publishedPosts,
-      sub: "Live on the website",
+      label: "Most Recent",
+      value: latestActivities.length,
+      sub: "Latest activity updates ready for review",
       icon: BarChart3,
       color: "text-secondary",
       bg: "bg-secondary/10",
@@ -65,7 +55,7 @@ export default async function AdminDashboard() {
       {/* Header */}
       <div className="mb-10">
         <h1 className="text-3xl font-extrabold text-primary mb-1">Dashboard</h1>
-        <p className="text-slate-500">Manage your website content — gallery, blog, and more.</p>
+        <p className="text-slate-500">Manage the public website content around activities, gallery, and field updates.</p>
       </div>
 
       {/* Stats grid */}
@@ -90,21 +80,20 @@ export default async function AdminDashboard() {
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-extrabold text-primary flex items-center gap-2">
               <Images className="w-4 h-4 text-secondary" />
-              Gallery
+              Activities Overview
             </h2>
-            <Link href="/admin/gallery" className="text-xs text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all">
+            <Link href="/activities" className="text-xs text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all">
               Manage <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           <p className="text-sm text-slate-500 mb-5">
-            You have <strong className="text-primary">{imageList.length}</strong> images in total.{" "}
-            <strong className="text-secondary">{visibleImages}</strong> are visible to visitors.
+            <strong className="text-secondary">{visibleActivities}</strong> activities are currently live on the public site.
           </p>
           <Link
-            href="/admin/gallery"
+            href="/activities"
             className="block w-full text-center bg-primary text-white py-2.5 rounded-xl font-bold text-sm hover:bg-primary/90 transition-colors"
           >
-            Manage Gallery
+            View Activities
           </Link>
         </div>
 
@@ -112,43 +101,42 @@ export default async function AdminDashboard() {
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-extrabold text-primary flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-accent" />
-              Blog
+              Activity Categories
             </h2>
             <Link href="/admin/blog" className="text-xs text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all">
               Manage <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           <p className="text-sm text-slate-500 mb-5">
-            <strong className="text-primary">{publishedPosts}</strong> published posts and{" "}
-            <strong className="text-primary">{draftPosts}</strong> drafts.
+            <strong className="text-primary">{categoryCount}</strong> content categories are being used across the site.
           </p>
           <Link
-            href="/admin/blog/new"
+            href="/activities"
             className="block w-full text-center bg-secondary text-primary py-2.5 rounded-xl font-bold text-sm hover:bg-secondary/90 transition-colors"
           >
-            Write New Post
+            Open Public Activities
           </Link>
         </div>
       </div>
 
-      {/* Recent posts */}
-      {postList.length > 0 && (
+      {/* Recent activities */}
+      {latestActivities.length > 0 && (
         <div className="mt-6 bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-extrabold text-primary">Recent Posts</h2>
-            <Link href="/admin/blog" className="text-xs text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all">
-              All Posts <ArrowRight className="w-3 h-3" />
+            <h2 className="font-extrabold text-primary">Recent Activities</h2>
+            <Link href="/activities" className="text-xs text-secondary font-bold flex items-center gap-1 hover:gap-2 transition-all">
+              All Activities <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
           <div className="space-y-3">
-            {postList.slice(0, 4).map((post) => (
-              <div key={post.id} className="flex items-center gap-4 py-3 border-b border-slate-50 last:border-0">
+            {latestActivities.map((activity) => (
+              <div key={activity.id} className="flex items-center gap-4 py-3 border-b border-slate-50 last:border-0">
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-primary text-sm truncate">{post.title}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{post.category} · {post.author}</p>
+                  <p className="font-bold text-primary text-sm truncate">{activity.title}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{activity.category} · {new Date(activity.date).toLocaleDateString()}</p>
                 </div>
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  {post.published ? (
+                <div className="flex items-center gap-2 shrink-0">
+                  {activity.published ? (
                     <span className="flex items-center gap-1 bg-green-50 text-green-600 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">
                       <Eye className="w-3 h-3" /> Live
                     </span>
@@ -158,10 +146,10 @@ export default async function AdminDashboard() {
                     </span>
                   )}
                   <Link
-                    href={`/admin/blog/${post.id}/edit`}
+                    href={`/activities/${activity.slug}`}
                     className="text-xs text-secondary font-bold hover:underline"
                   >
-                    Edit
+                    View
                   </Link>
                 </div>
               </div>

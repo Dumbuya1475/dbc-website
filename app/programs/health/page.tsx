@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Heart, Activity, Pill, Stethoscope } from "lucide-react"
+import { Heart } from "lucide-react"
 import Link from "next/link"
 
 export default function HealthPage() {
@@ -13,7 +13,7 @@ export default function HealthPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-primary to-primary/90 text-white">
+      <section className="pt-32 pb-20 bg-linear-to-br from-primary to-primary/90 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
@@ -55,10 +55,10 @@ export default function HealthPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl"
+              className="relative h-100 rounded-3xl overflow-hidden shadow-2xl"
             >
               <img
-                src="/eating.jpg"
+                src="/Activities/Maleria/image105.jpg"
                 alt="Healthy children playing"
                 className="w-full h-full object-cover"
               />
@@ -88,18 +88,21 @@ export default function HealthPage() {
                 title: "Medical Care",
                 description:
                   "Access to basic healthcare services including check-ups, treatment for common illnesses, and emergency care",
-                icon: Stethoscope,
+                image: "/Activities/Maleria/image57.jpg",
+                alt: "Healthcare workers providing medical care",
               },
               {
                 title: "Nutrition Support",
                 description:
                   "Ensuring children receive adequate nutrition through food assistance and nutrition education programs",
-                icon: Activity,
+                image: "/Activities/nutrition/image1.jpg",
+                alt: "Children receiving nutritious food support",
               },
               {
                 title: "Preventive Care",
                 description: "Immunizations, health screenings, and education on hygiene and disease prevention",
-                icon: Pill,
+                image: "/Activities/Maleria/image3.jpg",
+                alt: "Children during a health and wellness activity",
               },
             ].map((item, index) => (
               <motion.div
@@ -110,8 +113,12 @@ export default function HealthPage() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <div className="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
-                  <item.icon className="w-7 h-7 text-secondary" />
+                <div className="mb-6 overflow-hidden rounded-2xl bg-slate-100">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-44 w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-primary mb-3">{item.title}</h3>
                 <p className="text-slate-600 leading-relaxed">{item.description}</p>
@@ -122,7 +129,7 @@ export default function HealthPage() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-20 bg-white">
+      {/* <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-extrabold text-primary mb-4">Our Partners</h2>
@@ -147,12 +154,12 @@ export default function HealthPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Impact Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="bg-gradient-to-br from-primary to-primary/90 rounded-[3rem] p-12 md:p-16 text-white">
+          <div className="bg-linear-to-br from-primary to-primary/90 rounded-[3rem] p-12 md:p-16 text-white">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-4xl font-extrabold mb-6">Healthier Children, Stronger Communities</h2>
@@ -166,9 +173,9 @@ export default function HealthPage() {
                   <div className="text-sm text-white/80">Children Receiving Health Support</div>
                 </div>
               </div>
-              <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative h-100 rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="/community.jpg"
+                src="/Activities/Maleria/image63.jpg"
                   alt="Healthy happy children"
                   className="w-full h-full object-cover"
                 />

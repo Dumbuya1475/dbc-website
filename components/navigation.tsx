@@ -14,10 +14,10 @@ export function Navigation() {
 
   const navLinks = [
     { href: isHomePage ? "#about" : "/#about", label: "Who We Are", isAnchor: true },
-    { href: isHomePage ? "#mission-vision" : "/#mission-vision", label: "Mission & Vision", isAnchor: true },
+    { href: isHomePage ? "#about" : "/#about", label: "Mission & Vision", isAnchor: true },
     { href: isHomePage ? "#focus" : "/#focus", label: "Focus Areas", isAnchor: true },
     { href: "/activities", label: "Activities", isAnchor: false },
-    { href: "/gallery", label: "Gallery", isAnchor: false },
+    { href: "/about", label: "Gallery", isAnchor: false },
     { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners", isAnchor: true },
     // { href: "/founder", label: "Our Founder", isAnchor: false },
     { href: isHomePage ? "#contact" : "/#contact", label: "Contact", isAnchor: true },

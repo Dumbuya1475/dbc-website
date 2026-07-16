@@ -75,7 +75,7 @@ export default function Home() {
       <section className="py-20 px-4" style={{ backgroundColor: 'var(--background)' }}>
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12">
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -88,9 +88,9 @@ export default function Home() {
               <p className="text-lg">
                 A Sierra Leone where every child has the opportunity to thrive, learn, and reach their full potential.
               </p>
-            </motion.div>
+            </motion.div> */}
 
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -103,7 +103,7 @@ export default function Home() {
               <p className="text-lg">
                 To improve the lives of deprived and vulnerable children and families through education support, child protection, economic empowerment, and sustainable community development.
               </p>
-            </motion.div>
+            </motion.div> */}
           </div>
         </div>
       </section>
@@ -322,7 +322,7 @@ export default function Home() {
                   <strong>Phone:</strong> <a href="tel:+23276762965" className="hover:text-blue-600 transition-colors">+232 76 762965</a>
                 </p>
                 <p>
-                  <strong>Email:</strong> mohamedskillz32@gmail.com
+                  <strong>Email:</strong> dreambigforchildrens@gmail.com
                 </p>
               </div>
             </div>

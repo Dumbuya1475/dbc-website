@@ -19,6 +19,41 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
   const currentIdx = allActivities.findIndex((p) => p.slug === slug)
   const prevActivity = currentIdx < allActivities.length - 1 ? allActivities[currentIdx + 1] : null
   const nextActivity = currentIdx > 0 ? allActivities[currentIdx - 1] : null
+  const descriptionParagraphs = activity.description
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+  const descriptionSentences = activity.description
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean)
+  const inlineMedia = activity.media.filter((item) => item.type === "image").slice(0, 2)
+  const narrativeBlocks = [
+    {
+      label: "What happened",
+      title: "Activity overview",
+      text:
+        descriptionSentences.slice(0, 2).join(" ") ||
+        `${activity.title} brought together children, families, and community partners for practical support and shared learning.`,
+      media: inlineMedia[0] ?? null,
+    },
+    {
+      label: "What we did",
+      title: "Hands-on support",
+      text:
+        descriptionSentences.slice(2, 4).join(" ") ||
+        "Our team worked directly with participants through outreach, discussion, encouragement, and follow-up so the activity could have a lasting impact.",
+      media: inlineMedia[1] ?? null,
+    },
+    {
+      label: "Why it matters",
+      title: "Community impact",
+      text:
+        descriptionSentences.slice(4).join(" ") ||
+        "These moments help strengthen trust, build awareness, and create a stronger foundation for future community work.",
+      media: null,
+    },
+  ].filter((block) => block.text.length > 0)
 
   return (
     <main className="min-h-screen bg-background">
@@ -51,11 +86,47 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
         </div>
 
         {/* Description */}
-        <p className="text-xl text-slate-500 leading-relaxed italic border-l-4 border-secondary pl-6 mb-12">{activity.excerpt}</p>
+        <div className="max-w-3xl mb-16">
+          <p className="text-xl text-slate-500 leading-relaxed italic border-l-4 border-secondary pl-6">
+            {activity.excerpt}
+          </p>
+        </div>
 
-        {/* Main description */}
-        <div className="prose prose-lg max-w-none mb-16">
-          <p className="text-slate-600 leading-relaxed">{activity.description}</p>
+        {/* Main narrative */}
+        <div className="space-y-12 mb-16">
+          {narrativeBlocks.map((block, index) => {
+            return (
+              <section
+                key={`${activity.slug}-narrative-${index}`}
+                className="space-y-6"
+              >
+                <div className="max-w-3xl space-y-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.28em] text-secondary">{block.label}</p>
+                  <h2 className="text-3xl font-extrabold text-primary leading-tight">{block.title}</h2>
+                  <p className="text-slate-600 leading-relaxed text-lg">{block.text}</p>
+                  {index === 0 && descriptionParagraphs.length > 0 && (
+                    <div className="space-y-4 pt-2">
+                      {descriptionParagraphs.slice(1).map((paragraph, paragraphIndex) => (
+                        <p key={`${activity.slug}-extra-${paragraphIndex}`} className="text-slate-600 leading-relaxed text-lg">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {block.media && (
+                  <figure className="max-w-3xl overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-lg">
+                    <img src={block.media.src} alt={block.media.caption} className="h-[320px] w-full object-cover" />
+                    {/* <figcaption className="p-5">
+                      <p className="font-semibold text-primary">{block.media.caption}</p>
+                      <p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Photo by {block.media.partner}</p>
+                    </figcaption> */}
+                  </figure>
+                )}
+              </section>
+            )
+          })}
         </div>
 
         {/* Media Gallery */}

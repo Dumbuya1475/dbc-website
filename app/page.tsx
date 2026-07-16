@@ -1,7 +1,7 @@
 import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { AboutSection } from "@/components/about-section"
-import { MissionVisionSection } from "@/components/mission-vision-section"
+// import { MissionVisionSection } from "@/components/mission-vision-section"
 import { FocusAreas } from "@/components/focus-areas"
 import { GallerySection } from "@/components/gallery-section"
 import { PartnersSection } from "@/components/partners-section"
@@ -15,7 +15,7 @@ export default function Home() {
       <Navigation />
       <HeroSection />
       <AboutSection />
-      <MissionVisionSection />
+      {/* <MissionVisionSection /> */}
       <FocusAreas />
       <GallerySection />
       <PartnersSection />

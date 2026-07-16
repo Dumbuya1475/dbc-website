@@ -13,7 +13,7 @@ export default function AdminBlogPage() {
     <div className="p-6 md:p-10 max-w-6xl">
       <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-extrabold text-primary mb-1">Website Activities</h1>
+          <h1 className="text-2xl font-extrabold text-primary mb-1">Activities Manager</h1>
           <p className="text-slate-500 text-sm">
             {activities.length} total · <span className="text-green-600 font-bold">{published} published</span> · <span className="text-slate-400">{drafts} ready for review</span>
           </p>
@@ -30,7 +30,7 @@ export default function AdminBlogPage() {
           </div>
           <div>
             <h2 className="text-lg font-extrabold text-primary">Website content overview</h2>
-            <p className="text-sm text-slate-500 mt-1">The website now highlights outreach activities, stories, and partner-supported programs instead of blog posts.</p>
+            <p className="text-sm text-slate-500 mt-1">This section reflects the live activities pages on the public site, including featured stories, media, and program updates.</p>
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-4">
@@ -56,7 +56,7 @@ export default function AdminBlogPage() {
       <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
         <BookOpen className="w-10 h-10 mx-auto text-slate-400 mb-3" />
         <h3 className="text-lg font-extrabold text-primary">Content management is ready for the next step</h3>
-        <p className="text-sm text-slate-500 mt-2">You can now use the public activities pages as the main content hub for stories, outreach updates, and partner media.</p>
+        <p className="text-sm text-slate-500 mt-2">Use the public activities pages as the main content hub for stories, outreach updates, and partner media.</p>
       </div>
     </div>
   )
