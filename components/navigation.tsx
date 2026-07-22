@@ -17,7 +17,7 @@ export function Navigation() {
     { href: isHomePage ? "#about" : "/#about", label: "Mission & Vision", isAnchor: true },
     { href: isHomePage ? "#focus" : "/#focus", label: "Focus Areas", isAnchor: true },
     { href: "/activities", label: "Activities", isAnchor: false },
-    { href: "/about", label: "Gallery", isAnchor: false },
+    { href: "/gallery", label: "Gallery", isAnchor: false },
     { href: isHomePage ? "#partners" : "/#partners", label: "Our Partners", isAnchor: true },
     // { href: "/founder", label: "Our Founder", isAnchor: false },
     { href: isHomePage ? "#contact" : "/#contact", label: "Contact", isAnchor: true },
@@ -82,9 +82,8 @@ export function Navigation() {
               >
                 <Link
                   href={link.href}
-                  className={`whitespace-nowrap transition-colors ${
-                    isActive(link.href) ? "text-primary border-b-2 border-secondary pb-0.5" : "hover:text-primary"
-                  }`}
+                  className={`whitespace-nowrap transition-colors ${isActive(link.href) ? "text-primary border-b-2 border-secondary pb-0.5" : "hover:text-primary"
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -139,11 +138,10 @@ export function Navigation() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-3 transition-colors ${
-                      isActive(link.href)
+                    className={`flex items-center justify-between rounded-xl px-3 py-3 transition-colors ${isActive(link.href)
                         ? "bg-secondary/10 text-primary"
                         : "text-slate-600 hover:bg-slate-50 hover:text-primary"
-                    }`}
+                      }`}
                   >
                     <span>{link.label}</span>
                     <span className="text-xs uppercase tracking-[0.2em] text-slate-400">Open</span>
