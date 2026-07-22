@@ -139,8 +139,8 @@ export function Navigation() {
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between rounded-xl px-3 py-3 transition-colors ${isActive(link.href)
-                        ? "bg-secondary/10 text-primary"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-primary"
+                      ? "bg-secondary/10 text-primary"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-primary"
                       }`}
                   >
                     <span>{link.label}</span>

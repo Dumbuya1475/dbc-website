@@ -27,9 +27,8 @@ function ImageCard({
   }
 
   return (
-    <div className={`bg-white rounded-2xl border overflow-hidden shadow-sm transition-all ${
-      image.visible ? "border-slate-200" : "border-slate-100 opacity-60"
-    }`}>
+    <div className={`bg-white rounded-2xl border overflow-hidden shadow-sm transition-all ${image.visible ? "border-slate-200" : "border-slate-100 opacity-60"
+      }`}>
       {/* Image */}
       <div className="relative aspect-video overflow-hidden bg-slate-100">
         <img src={image.src} alt={image.alt} className="w-full h-full object-cover" loading="lazy" />
@@ -91,11 +90,10 @@ function ImageCard({
           <div className="flex items-center gap-2 mt-4">
             <button
               onClick={() => onToggle(image.id, !image.visible)}
-              className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                image.visible
+              className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${image.visible
                   ? "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   : "bg-secondary/10 text-secondary hover:bg-secondary/20"
-              }`}
+                }`}
             >
               {image.visible ? <><EyeOff className="w-3.5 h-3.5" /> Hide</> : <><Eye className="w-3.5 h-3.5" /> Show</>}
             </button>
@@ -245,11 +243,10 @@ export default function AdminGalleryPage() {
           <button
             key={cat}
             onClick={() => setFilterCategory(cat)}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-              filterCategory === cat
+            className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${filterCategory === cat
                 ? "bg-primary text-white shadow"
                 : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-            }`}
+              }`}
           >
             {cat === "all" ? "All" : cat.replace("-", " ")}
           </button>
@@ -289,9 +286,8 @@ export default function AdminGalleryPage() {
             {/* File drop zone */}
             <div
               onClick={() => fileInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl cursor-pointer mb-5 transition-colors ${
-                previewUrl ? "border-secondary/40 p-2" : "border-slate-300 hover:border-secondary p-10 text-center"
-              }`}
+              className={`border-2 border-dashed rounded-2xl cursor-pointer mb-5 transition-colors ${previewUrl ? "border-secondary/40 p-2" : "border-slate-300 hover:border-secondary p-10 text-center"
+                }`}
             >
               {previewUrl ? (
                 <img src={previewUrl} alt="Preview" className="w-full rounded-xl max-h-48 object-cover" />
