@@ -14,6 +14,7 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden">
       <Navigation />
       <HeroSection />
+      <ImpactStats />
       <AboutSection />
       {/* <MissionVisionSection /> */}
       <FocusAreas />

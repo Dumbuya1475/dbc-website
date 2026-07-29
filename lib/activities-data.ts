@@ -40,23 +40,63 @@ export const activities: Activity[] = [
         caption: "Community members learning about malaria prevention",
         partner: "SOS Children's Villages Sierra Leone",
       },
+
       {
         type: "image",
         src: "/Activities/Maleria/image30.jpg",
         caption: "Community members learning about malaria prevention",
         partner: "SOS Children's Villages Sierra Leone",
       },
-    //   {
-    //     type: "video",
-    //     src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    //     caption: "Community outreach highlights",
-    //     partner: "NEHADO",
-    //   },
+      //   {
+      //     type: "video",
+      //     src: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      //     caption: "Community outreach highlights",
+      //     partner: "NEHADO",
+      //   },
       {
         type: "image",
         src: "/Activities/Maleria/image45.jpg",
         caption: "Bed net distribution to families",
         partner: "Dream Big for Children",
+      },
+    ],
+    published: true,
+  },
+  {
+    id: "8",
+    slug: "medical-outreach-at-kapakoya-community",
+    title: "Medical Outreach at Kapakoya Community",
+    date: "2026-07-28",
+    category: "Health",
+    excerpt: "A medical outreach in Kapakoya Community by Dream Big for Children Organization and Morning Stars Clinic.",
+    description: `Today, Dream Big for Children Organization, in partnership with Morning Stars Clinic under New Harvest Global Ministries, successfully conducted a medical outreach in Kapakoya Community.
+
+The outreach was part of New Harvest Global Ministries' mission to serve God by demonstrating Christ's love through compassionate healthcare while also sharing the Word of God with the community.
+
+During the outreach, we provided:
+
+- Free medical consultations and treatment for people of all ages.
+- Health education on various topics, including personal hygiene, disease prevention, healthy living, and the importance of keeping the community clean and safe.
+- Medicines and other essential medical support to those in need.
+- Safe male circumcision services for eligible children, performed by qualified medical professionals.
+
+We are grateful to our dedicated medical team, volunteers, community leaders, and everyone who made this outreach a success. We also extend our sincere appreciation to Morning Stars Clinic and New Harvest Global Ministries for their partnership and commitment to improving the health and well-being of our communities.
+
+Together, we remain committed to building healthier communities, sharing hope, and making a lasting difference through service and compassion.
+
+"Let each of you look not only to his own interests, but also to the interests of others." – Philippians 2:4`,
+    media: [
+      {
+        type: "image",
+        src: "/Activities/community_outreach/image28.jpg",  
+        caption: "Medical outreach team serving Kapakoya Community",
+        partner: "Dream Big for Children & Morning Stars Clinic",
+      },
+      {
+        type: "image",
+        src: "/Activities/community_outreach/image2.jpg",
+        caption: "Community members receiving medical consultations",
+        partner: "Dream Big for Children & Morning Stars Clinic",
       },
     ],
     published: true,
@@ -92,7 +132,7 @@ export const activities: Activity[] = [
     ],
     published: true,
   },
-    {
+  {
     id: "5",
     slug: "majama-community-faith-unity-development",
     title: "Faith, Unity, and Community Development – Majama Community",

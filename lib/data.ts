@@ -1,5 +1,60 @@
-import { readFileSync, writeFileSync, existsSync } from "fs"
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "fs"
 import path from "path"
+
+const ACTIVITIES_IMAGES_DIR = path.join(process.cwd(), "public", "Activities")
+const ALLOWED_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic"]
+
+function normalizeActivityCategory(folderName: string): string {
+  switch (folderName.toLowerCase()) {
+    case "maleria":
+    case "nutrition":
+      return "health"
+    case "faith":
+      return "community"
+    default:
+      return folderName.toLowerCase()
+  }
+}
+
+function humanizeFolderName(folderName: string): string {
+  return folderName
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+}
+
+function getActivityGalleryImages(): GalleryImage[] {
+  if (!existsSync(ACTIVITIES_IMAGES_DIR)) return []
+
+  return readdirSync(ACTIVITIES_IMAGES_DIR, { withFileTypes: true })
+    .filter((dirent) => dirent.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+    .flatMap((dirent) => {
+      const folderName = dirent.name
+      const category = normalizeActivityCategory(folderName)
+      const folderPath = path.join(ACTIVITIES_IMAGES_DIR, folderName)
+      const folderLabel = humanizeFolderName(folderName)
+
+      return readdirSync(folderPath, { withFileTypes: true })
+        .filter((file) => file.isFile() && ALLOWED_IMAGE_EXTENSIONS.includes(path.extname(file.name).toLowerCase()))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }))
+        .map((file) => {
+          const filePath = path.join(folderPath, file.name)
+          const uploadedAt = statSync(filePath).mtime.toISOString()
+          const caption = `${folderLabel} activity image ${file.name}`
+
+          return {
+            id: `activity-${folderName}-${file.name}`,
+            src: `/Activities/${folderName}/${file.name}`,
+            alt: caption,
+            caption,
+            subcaption: `${folderLabel} activity image`,
+            category,
+            visible: true,
+            uploadedAt,
+          }
+        })
+    })
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -48,12 +103,12 @@ export function saveGalleryData(data: { images: GalleryImage[] }) {
 
 export function getVisibleImages(): GalleryImage[] {
   const { images } = getGalleryData()
-  return images.filter((img) => img.visible)
+  return [...images.filter((img) => img.visible), ...getActivityGalleryImages()]
 }
 
 export function getAllImages(): GalleryImage[] {
   const { images } = getGalleryData()
-  return images
+  return [...images, ...getActivityGalleryImages()]
 }
 
 // ─── Blog Posts ───────────────────────────────────────────────────────────────

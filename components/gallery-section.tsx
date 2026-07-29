@@ -10,14 +10,16 @@ export function GallerySection() {
 
   const galleryImages = [
     {
-      src: "/team.jpg",
-      alt: "School Materials Distribution",
-      caption: "School Materials Distribution",
-      subcaption: "Empowering 40+ children annually",
+      // src: "/team.jpg",
+      src: "/Activities/Maleria/image44.jpg",
+      alt: "Medical Supplies",
+      caption: "Medical Supplies Distribution",
+      subcaption: "Empowering communities annually",
       size: "large",
     },
     {
-      src: "/img2.jpg",
+      // src: "/img2.jpg",
+      src: "/Activities/Maleria/image85.jpg",
       alt: "Child Protection",
       caption: "Child Protection and Care",
       size: "small",
