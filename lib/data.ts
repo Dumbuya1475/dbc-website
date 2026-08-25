@@ -1,7 +1,9 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "fs"
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from "fs"
 import path from "path"
 
 const ACTIVITIES_IMAGES_DIR = path.join(process.cwd(), "public", "Activities")
+const STORAGE_ROOT = process.env.APP_STORAGE_DIR || path.join(process.cwd(), "storage")
+const UPLOADS_DIR = path.join(STORAGE_ROOT, "uploads")
 const ALLOWED_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".heic"]
 
 function normalizeActivityCategory(folderName: string): string {
@@ -84,6 +86,20 @@ export interface BlogPost {
   publishedAt: string | null
 }
 
+function ensureStorageDir() {
+  if (!existsSync(STORAGE_ROOT)) mkdirSync(STORAGE_ROOT, { recursive: true })
+  if (!existsSync(UPLOADS_DIR)) mkdirSync(UPLOADS_DIR, { recursive: true })
+}
+
+export function getUploadsDir() {
+  ensureStorageDir()
+  return UPLOADS_DIR
+}
+
+export function getPublicUploadUrl(filename: string) {
+  return `/uploads/${filename}`
+}
+
 // ─── File Paths ───────────────────────────────────────────────────────────────
 
 const GALLERY_FILE = path.join(process.cwd(), "data", "gallery.json")
@@ -98,6 +114,7 @@ export function getGalleryData(): { images: GalleryImage[] } {
 }
 
 export function saveGalleryData(data: { images: GalleryImage[] }) {
+  ensureStorageDir()
   writeFileSync(GALLERY_FILE, JSON.stringify(data, null, 2))
 }
 
@@ -120,6 +137,7 @@ export function getPostsData(): { posts: BlogPost[] } {
 }
 
 export function savePostsData(data: { posts: BlogPost[] }) {
+  ensureStorageDir()
   writeFileSync(POSTS_FILE, JSON.stringify(data, null, 2))
 }
 

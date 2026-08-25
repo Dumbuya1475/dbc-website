@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server"
-import { supabaseAdmin } from "@/lib/supabase"
 import { requireAdmin } from "@/lib/auth"
+import { writeFile } from "fs/promises"
+import path from "path"
+import { getPublicUploadUrl, getUploadsDir } from "@/lib/data"
 
-// POST /api/upload — upload image to Supabase Storage
+// POST /api/upload — upload image to disk-backed storage for Render deployments
 export async function POST(request: Request) {
   const deny = await requireAdmin()
   if (deny) return deny
@@ -17,16 +19,10 @@ export async function POST(request: Request) {
   const ext = file.name.split(".").pop()?.toLowerCase() || "jpg"
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
   const buffer = Buffer.from(await file.arrayBuffer())
+  const filePath = path.join(getUploadsDir(), filename)
 
-  const { error: uploadError } = await supabaseAdmin.storage
-    .from("gallery-images")
-    .upload(filename, buffer, { contentType: file.type, upsert: false })
-
-  if (uploadError) return NextResponse.json({ error: uploadError.message }, { status: 500 })
-
-  const { data: { publicUrl } } = supabaseAdmin.storage
-    .from("gallery-images")
-    .getPublicUrl(filename)
+  await writeFile(filePath, buffer)
+  const publicUrl = getPublicUploadUrl(filename)
 
   return NextResponse.json({ src: publicUrl }, { status: 201 })
 }

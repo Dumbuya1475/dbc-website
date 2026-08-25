@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { BookOpen, Calendar, User, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { format } from "date-fns"
-import { placeholderBlogPosts } from "@/lib/blog-placeholder-data"
+import { adminApiUrl, resolveBackendAssetUrl } from "@/lib/admin-api"
+import type { BlogPost } from "@/lib/data"
 
 export const dynamic = "force-dynamic"
 
@@ -13,14 +14,14 @@ export const metadata = {
 }
 
 export default async function BlogPage() {
-  const posts = placeholderBlogPosts.filter((post) => post.published)
+  const response = await fetch(adminApiUrl("/api/blog"), { cache: "no-store" })
+  const posts = ((await response.json()) as BlogPost[]).filter((post) => post.published)
   const [featured, ...rest] = posts
 
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
 
-      {/* ── Hero ── */}
       <section className="pt-40 pb-20 bg-primary relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           {Array.from({ length: 12 }).map((_, i) => (
@@ -63,7 +64,6 @@ export default async function BlogPage() {
             </div>
           ) : (
             <div className="space-y-20">
-              {/* Featured post */}
               {featured && (
                 <div>
                   <div className="flex items-center gap-3 mb-8">
@@ -75,7 +75,7 @@ export default async function BlogPage() {
                     <div className="grid lg:grid-cols-2 gap-10 items-center bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500 border border-slate-100">
                       <div className="relative h-72 lg:h-full min-h-[360px] overflow-hidden">
                         <img
-                          src={featured.featured_image}
+                          src={resolveBackendAssetUrl(featured.featuredImage)}
                           alt={featured.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
@@ -89,7 +89,7 @@ export default async function BlogPage() {
                         <div className="flex items-center gap-4 text-xs text-slate-400 font-bold uppercase tracking-widest mb-5">
                           <span className="flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5" />
-                            {format(new Date(featured.published_at || featured.created_at), "MMMM d, yyyy")}
+                            {format(new Date(featured.publishedAt || featured.createdAt), "MMMM d, yyyy")}
                           </span>
                           <span className="flex items-center gap-1.5">
                             <User className="w-3.5 h-3.5" />
@@ -109,7 +109,6 @@ export default async function BlogPage() {
                 </div>
               )}
 
-              {/* Rest of posts grid */}
               {rest.length > 0 && (
                 <div>
                   <div className="flex items-center gap-3 mb-10">
@@ -123,7 +122,7 @@ export default async function BlogPage() {
                         <div className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-400 border border-slate-100 h-full flex flex-col">
                           <div className="relative h-52 overflow-hidden">
                             <img
-                              src={post.featured_image}
+                              src={resolveBackendAssetUrl(post.featuredImage)}
                               alt={post.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />
@@ -137,7 +136,7 @@ export default async function BlogPage() {
                             <div className="flex items-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-3">
                               <span className="flex items-center gap-1">
                                 <Calendar className="w-3 h-3" />
-                                {format(new Date(post.published_at || post.created_at), "MMM d, yyyy")}
+                                {format(new Date(post.publishedAt || post.createdAt), "MMM d, yyyy")}
                               </span>
                             </div>
                             <h3 className="text-lg font-extrabold text-primary mb-3 leading-snug group-hover:text-secondary transition-colors duration-300 flex-1">

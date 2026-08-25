@@ -14,6 +14,7 @@ type GalleryImage = {
 type GallerySection = {
   id: string
   title: string
+  description: string
   footnote: string
   images: GalleryImage[]
 }
@@ -100,6 +101,7 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
             return (
               <section key={section.id} className={sectionIndex === 0 ? "mt-12" : "mt-16"}>
                 <h2 className="text-2xl md:text-3xl font-extrabold text-primary">{section.title}</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">{section.description}</p>
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                   {visibleImages.map((image) => {
                     const globalIndex = allImages.indexOf(image)
@@ -125,16 +127,11 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
                           onLoad={() => setLoadedImages((prev) => ({ ...prev, [imageKey]: true }))}
                           onError={() => setLoadedImages((prev) => ({ ...prev, [imageKey]: true }))}
                         />
-                        {/* {image.caption && (
-                          <div className="absolute left-0 right-0 bottom-0 bg-black/60 text-white text-xs p-2 text-center">
-                            {image.caption}
-                          </div>
-                        )} */}
                       </button>
                     )
                   })}
                 </div>
-                <p className="mt-4 text-sm text-slate-600 italic">{section.footnote}</p>
+                <p className="mt-4 text-lg text-slate-600 italic">{section.footnote}</p>
                 {canLoadMore && (
                   <div className="mt-6">
                     <button
@@ -147,7 +144,7 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
                       }
                       className="rounded-full bg-secondary px-5 py-2 text-xs font-bold uppercase tracking-wide text-primary shadow-md transition hover:bg-secondary/90"
                     >
-                      Load More {section.title}
+                      Load More
                     </button>
                   </div>
                 )}
@@ -157,7 +154,7 @@ export function GalleryPageClient({ sections }: GalleryPageClientProps) {
 
           {totalImages === 0 && (
             <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
-              No images found in <span className="font-semibold text-primary">public/DBC/</span>.
+              No images found in <span className="font-semibold text-primary">public/</span> or <span className="font-semibold text-primary">public/Activities/</span>.
             </div>
           )}
         </div>

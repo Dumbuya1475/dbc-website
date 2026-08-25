@@ -8,7 +8,7 @@ import Link from "next/link";
 
 const focusAreas = [
   {
-    image: "/kids.jpg",
+    image: "/Education/kids.jpg",
     imageAlt: "Children learning in a classroom",
     title: "Education",
     description:
@@ -16,7 +16,7 @@ const focusAreas = [
     link: "/programs/education",
   },
   {
-    image: "/community-discussion.jpg",
+    image: "/Community/community-discussion.jpg",
     imageAlt: "Community members in a discussion about child protection",
     title: "Child Protection",
     description:
@@ -32,7 +32,7 @@ const focusAreas = [
     link: "/programs/health",
   },
   {
-    image: "/community.jpg",
+    image: "/Community/community.jpg",
     imageAlt: "Community collaboration and support meeting",
     title: "Empowerment & Collaboration",
     description:

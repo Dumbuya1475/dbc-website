@@ -3,6 +3,7 @@
 import { useState, FormEvent, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
+import { adminApiFetch } from "@/lib/admin-api"
 
 function LoginForm() {
   const searchParams = useSearchParams()
@@ -18,7 +19,7 @@ function LoginForm() {
     setError("")
     setLoading(true)
 
-    const res = await fetch("/api/auth", {
+    const res = await adminApiFetch("/api/auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password }),
@@ -54,8 +55,8 @@ function LoginForm() {
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-4 shadow-xl">
-            <img src="/logoIcon.jpg" alt="DBC" className="w-12 h-12 object-contain rounded-xl" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-secondary rounded-2xl mb-4 shadow-xl text-primary font-extrabold text-lg">
+            DBC
           </div>
           <h1 className="text-2xl font-extrabold text-white">DBC Admin Panel</h1>
           <p className="text-slate-400 text-sm mt-1">Dream Big for Children</p>

@@ -5,7 +5,8 @@ import { use, useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, Save, Loader2, Info, Upload, Eye, EyeOff } from "lucide-react"
 import Link from "next/link"
-import type { BlogPost } from "@/lib/supabase"
+import type { BlogPost } from "@/lib/data"
+import { adminApiFetch } from "@/lib/admin-api"
 
 const RichTextEditor = dynamic(() => import("@/components/editor/RichTextEditor"), { ssr: false })
 
@@ -31,7 +32,7 @@ export default function EditBlogPostPage({ params }: { params: Promise<{ id: str
   const imgInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    fetch(`/api/blog/${id}`)
+    adminApiFetch(`/api/blog/${id}`)
       .then((r) => r.json())
       .then((data: BlogPost) => {
         setPost(data)
@@ -53,7 +54,7 @@ export default function EditBlogPostPage({ params }: { params: Promise<{ id: str
     setImgUploading(true)
     const formData = new FormData()
     formData.append("file", file)
-    const res = await fetch("/api/upload", { method: "POST", body: formData })
+    const res = await adminApiFetch("/api/upload", { method: "POST", body: formData })
     if (res.ok) {
       const { src } = await res.json()
       setFeaturedImage(src)
@@ -68,7 +69,7 @@ export default function EditBlogPostPage({ params }: { params: Promise<{ id: str
     setSaving(true)
 
     const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean)
-    const res = await fetch(`/api/blog/${id}`, {
+    const res = await adminApiFetch(`/api/blog/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, excerpt, content, featured_image: featuredImage, author, category, tags, published }),
@@ -116,7 +117,7 @@ export default function EditBlogPostPage({ params }: { params: Promise<{ id: str
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-sm font-medium rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
-          <Info className="w-4 h-4 flex-shrink-0" />{error}
+          <Info className="w-4 h-4" />{error}
         </div>
       )}
 
@@ -193,7 +194,7 @@ export default function EditBlogPostPage({ params }: { params: Promise<{ id: str
                 type="button"
                 onClick={() => imgInputRef.current?.click()}
                 disabled={imgUploading}
-                className="flex-shrink-0 bg-slate-100 text-slate-600 px-3 py-2 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
+                className="bg-slate-100 text-slate-600 px-3 py-2 rounded-lg hover:bg-slate-200 transition-colors disabled:opacity-50"
               >
                 {imgUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
               </button>

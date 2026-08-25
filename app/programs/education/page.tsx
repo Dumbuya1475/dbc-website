@@ -59,7 +59,7 @@ export default function EducationPage() {
               className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl"
             >
               <img
-                src="/kids.jpg"
+                src="/Education/kids.jpg"
                 alt="Children learning in classroom"
                 className="w-full h-full object-cover"
               />
@@ -89,18 +89,24 @@ export default function EducationPage() {
                 title: "School Materials",
                 description:
                   "Books, notebooks, pens, pencils, and other essential learning materials for academic success",
-                icon: BookOpen,
+                // icon: BookOpen,
+                image: "/Education/image1.jpg",
+                alt: "Healthcare workers providing medical care",
               },
               {
                 title: "School Uniforms",
                 description: "Proper school attire to ensure children can attend school with dignity and confidence",
-                icon: Users,
+                // icon: Users,
+                image: "/Education/image29.jpg",
+                alt: "Healthcare workers providing medical care",
               },
               {
                 title: "Learning Resources",
                 description:
                   "Additional educational resources including bags, calculators, and other tools for effective learning",
-                icon: Award,
+                // icon: Award,
+                image: "/Education/image1.jpg",
+                alt: "Healthcare workers providing medical care",
               },
             ].map((item, index) => (
               <motion.div
@@ -111,8 +117,12 @@ export default function EducationPage() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <div className="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
-                  <item.icon className="w-7 h-7 text-secondary" />
+                <div className="mb-6 overflow-hidden rounded-2xl bg-slate-100">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-44 w-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-primary mb-3">{item.title}</h3>
                 <p className="text-slate-600 leading-relaxed">{item.description}</p>
@@ -146,7 +156,7 @@ export default function EducationPage() {
               </div>
               <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="/img3.jpg"
+                  src="/Education/img3.jpg"
                   alt="Children receiving school materials"
                   className="w-full h-full object-cover"
                 />

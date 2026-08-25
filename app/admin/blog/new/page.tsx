@@ -5,6 +5,7 @@ import { useState, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, Save, Loader2, Info, Upload, Eye, EyeOff } from "lucide-react"
 import Link from "next/link"
+import { adminApiFetch } from "@/lib/admin-api"
 
 const RichTextEditor = dynamic(() => import("@/components/editor/RichTextEditor"), { ssr: false })
 
@@ -32,7 +33,7 @@ export default function NewBlogPostPage() {
     setImgUploading(true)
     const formData = new FormData()
     formData.append("file", file)
-    const res = await fetch("/api/upload", { method: "POST", body: formData })
+    const res = await adminApiFetch("/api/upload", { method: "POST", body: formData })
     if (res.ok) {
       const { src } = await res.json()
       setFeaturedImage(src)
@@ -48,7 +49,7 @@ export default function NewBlogPostPage() {
     setSaving(true)
 
     const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean)
-    const res = await fetch("/api/blog", {
+    const res = await adminApiFetch("/api/blog", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, excerpt, content, featured_image: featuredImage, author, category, tags, published }),
@@ -88,7 +89,7 @@ export default function NewBlogPostPage() {
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-sm font-medium rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
-          <Info className="w-4 h-4 flex-shrink-0" />{error}
+          <Info className="w-4 h-4" />{error}
         </div>
       )}
 
@@ -103,7 +104,7 @@ export default function NewBlogPostPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Write a compelling headline..."
-              className="w-full text-2xl font-extrabold text-primary border-none outline-none placeholder:text-slate-300 placeholder:font-normal w-full"
+              className="text-2xl font-extrabold text-primary border-none outline-none placeholder:text-slate-300 placeholder:font-normal"
             />
           </div>
 
@@ -173,7 +174,7 @@ export default function NewBlogPostPage() {
                 type="button"
                 onClick={() => imgInputRef.current?.click()}
                 disabled={imgUploading}
-                className="flex-shrink-0 bg-slate-100 text-slate-600 px-3 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors disabled:opacity-50"
+                className="bg-slate-100 text-slate-600 px-3 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors disabled:opacity-50"
               >
                 {imgUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
               </button>

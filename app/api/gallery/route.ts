@@ -1,14 +1,30 @@
 import { NextResponse } from "next/server"
 import { requireAdmin } from "@/lib/auth"
-import { getAllImages, getVisibleImages, saveGalleryData, type GalleryImage } from "@/lib/data"
+import { supabaseAdmin } from "@/lib/supabase"
+import type { GalleryImage } from "@/lib/supabase"
 
 // GET /api/gallery — fetch all images (public uses visible=true, admin fetches all)
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const adminOnly = searchParams.get("all") === "true"
 
-  const images = adminOnly ? getAllImages() : getVisibleImages()
-  return NextResponse.json(images)
+  let query = supabaseAdmin
+    .from("gallery_images")
+    .select("*")
+    .order("uploaded_at", { ascending: false })
+
+  if (!adminOnly) {
+    query = query.eq("visible", true)
+  }
+
+  const { data: images, error } = await query
+
+  if (error) {
+    console.error("Error fetching gallery:", error)
+    return NextResponse.json([], { status: 500 })
+  }
+
+  return NextResponse.json(images || [])
 }
 
 // POST /api/gallery — add image entry (admin)
@@ -17,18 +33,24 @@ export async function POST(request: Request) {
   if (deny) return deny
 
   const body = await request.json()
-  const images = getAllImages()
-  const newImage: GalleryImage = {
-    id: body.id || `img_${Date.now()}`,
-    src: body.src,
-    alt: body.alt || body.caption || "Gallery image",
-    caption: body.caption || "",
-    subcaption: body.subcaption || undefined,
-    category: body.category || "community",
-    visible: body.visible ?? true,
-    uploadedAt: new Date().toISOString(),
+  
+  const { data: newImage, error } = await supabaseAdmin
+    .from("gallery_images")
+    .insert({
+      src: body.src,
+      alt: body.alt || body.caption || "Gallery image",
+      caption: body.caption || "",
+      subcaption: body.subcaption || null,
+      category: body.category || "community",
+      visible: body.visible ?? true,
+    })
+    .select()
+    .single()
+
+  if (error) {
+    console.error("Error creating gallery image:", error)
+    return NextResponse.json({ error: "Failed to create image" }, { status: 500 })
   }
 
-  saveGalleryData({ images: [newImage, ...images] })
   return NextResponse.json(newImage, { status: 201 })
 }

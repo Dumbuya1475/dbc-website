@@ -100,7 +100,7 @@ export function AboutSection() {
               loading="lazy"
             />
             <img
-              src="/img1.jpg"
+              src="/Children/img1.jpg"
               className="rounded-3xl shadow-xl h-64 w-full object-cover"
               alt="Education"
               loading="lazy"

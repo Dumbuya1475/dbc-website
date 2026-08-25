@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
-import { supabaseAdmin } from "@/lib/supabase"
 import { requireAdmin } from "@/lib/auth"
+import { supabaseAdmin } from "@/lib/supabase"
 
 function generateSlug(title: string): string {
   return title
@@ -14,13 +14,17 @@ function generateSlug(title: string): string {
 
 // GET /api/blog — all posts for admin
 export async function GET() {
-  const { data, error } = await supabaseAdmin
+  const { data: posts, error } = await supabaseAdmin
     .from("blog_posts")
     .select("*")
     .order("created_at", { ascending: false })
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json(data)
+  if (error) {
+    console.error("Error fetching blog posts:", error)
+    return NextResponse.json([], { status: 500 })
+  }
+
+  return NextResponse.json(posts || [])
 }
 
 // POST /api/blog — create new post
@@ -30,11 +34,12 @@ export async function POST(request: Request) {
 
   const body = await request.json()
   const now = new Date().toISOString()
+  const slug = generateSlug(body.title)
 
-  const { data, error } = await supabaseAdmin
+  const { data: newPost, error } = await supabaseAdmin
     .from("blog_posts")
     .insert({
-      slug: generateSlug(body.title),
+      slug,
       title: body.title,
       excerpt: body.excerpt || "",
       content: body.content || "",
@@ -48,6 +53,10 @@ export async function POST(request: Request) {
     .select()
     .single()
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json(data, { status: 201 })
+  if (error) {
+    console.error("Error creating blog post:", error)
+    return NextResponse.json({ error: "Failed to create post" }, { status: 500 })
+  }
+
+  return NextResponse.json(newPost, { status: 201 })
 }

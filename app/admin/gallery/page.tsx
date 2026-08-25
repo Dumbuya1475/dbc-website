@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef } from "react"
 import { Eye, EyeOff, Trash2, Upload, Plus, X, Check, ImagePlus, AlertCircle, Loader2 } from "lucide-react"
-import type { GalleryImage } from "@/lib/supabase"
+import type { GalleryImage } from "@/lib/data"
+import { adminApiFetch } from "@/lib/admin-api"
 
 const CATEGORIES = ["community", "education", "children", "health", "field-work"]
 
@@ -132,7 +133,7 @@ export default function AdminGalleryPage() {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    fetch("/api/gallery?all=true")
+    adminApiFetch("/api/gallery?all=true")
       .then((r) => r.json())
       .then((data) => { setImages(Array.isArray(data) ? data : []); setLoading(false) })
   }, [])
@@ -140,7 +141,7 @@ export default function AdminGalleryPage() {
   const filtered = filterCategory === "all" ? images : images.filter((i) => i.category === filterCategory)
 
   async function handleToggle(id: string, visible: boolean) {
-    const res = await fetch(`/api/gallery/${id}`, {
+    const res = await adminApiFetch(`/api/gallery/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ visible }),
@@ -151,14 +152,14 @@ export default function AdminGalleryPage() {
   }
 
   async function handleDelete(id: string) {
-    const res = await fetch(`/api/gallery/${id}`, { method: "DELETE" })
+    const res = await adminApiFetch(`/api/gallery/${id}`, { method: "DELETE" })
     if (res.ok) {
       setImages((prev) => prev.filter((img) => img.id !== id))
     }
   }
 
   async function handleUpdate(id: string, updates: Partial<GalleryImage>) {
-    const res = await fetch(`/api/gallery/${id}`, {
+    const res = await adminApiFetch(`/api/gallery/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updates),
@@ -184,7 +185,7 @@ export default function AdminGalleryPage() {
     // Upload image file
     const formData = new FormData()
     formData.append("file", selectedFile)
-    const uploadRes = await fetch("/api/upload", { method: "POST", body: formData })
+    const uploadRes = await adminApiFetch("/api/upload", { method: "POST", body: formData })
 
     if (!uploadRes.ok) {
       const err = await uploadRes.json()
@@ -196,7 +197,7 @@ export default function AdminGalleryPage() {
     const { src } = await uploadRes.json()
 
     // Add to gallery
-    const galleryRes = await fetch("/api/gallery", {
+    const galleryRes = await adminApiFetch("/api/gallery", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ src, caption: newCaption, category: newCategory, alt: newCaption }),
@@ -243,7 +244,7 @@ export default function AdminGalleryPage() {
           <button
             key={cat}
             onClick={() => setFilterCategory(cat)}
-            className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${filterCategory === cat
+            className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${filterCategory === cat
                 ? "bg-primary text-white shadow"
                 : "bg-slate-100 text-slate-500 hover:bg-slate-200"
               }`}
@@ -334,7 +335,7 @@ export default function AdminGalleryPage() {
 
             {uploadError && (
               <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl px-4 py-3 mt-4">
-                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 {uploadError}
               </div>
             )}
